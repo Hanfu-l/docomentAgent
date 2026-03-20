@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b1020;
+  --color-panel: #111a33;
+  --color-text: #e6e8ef;
+  --color-muted: #a9b0c3;
+  --color-primary: #7c5cff;
+  --color-primaryHover: #6a4ce0;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primaryHover text-white px-4 py-2 rounded-lg transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-white/5 hover:bg-white/10 text-text px-4 py-2 rounded-lg border border-white/10 transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-text focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all placeholder:text-muted/50;
+  }
+  .card {
+    @apply bg-panel border border-white/10 rounded-xl p-5 shadow-lg shadow-black/20;
+  }
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+/* Custom Scrollbar for better appearance on dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}

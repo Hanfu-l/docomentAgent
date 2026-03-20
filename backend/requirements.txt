@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+python-jose
+passlib[bcrypt]
+httpx
+cryptography
+ruff
+mypy
